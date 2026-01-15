@@ -1,0 +1,36 @@
+{
+  "name": "@souple/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@souple/shared": "workspace:*",
+    "modern-screenshot": "4.4.0",
+    "preact": "10.24.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.0.0",
+    "jsdom": "^25.0.1",
+    "tsup": "8.5.1",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  }
+}

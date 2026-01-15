@@ -1,0 +1,25 @@
+pre-commit:
+  parallel: true
+  commands:
+    check:
+      glob: "*.{js,ts,jsx,tsx,json}"
+      run: pnpm biome check --write {staged_files}
+    typecheck:
+      run: pnpm turbo build --filter=@souple/*
+
+commit-msg:
+  commands:
+    lint-commit-message:
+      run: pnpm commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  commands:
+    lint:
+      run: pnpm lint
+    build:
+      run: pnpm build
+    typecheck:
+      run: pnpm turbo build --filter=@souple/*
+    test:
+      run: pnpm test

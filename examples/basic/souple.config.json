@@ -1,0 +1,6 @@
+{
+  "webServer": {
+    "command": "vite",
+    "reuseExistingServer": true
+  }
+}
