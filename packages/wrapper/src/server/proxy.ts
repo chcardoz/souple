@@ -13,7 +13,7 @@ import { type InjectorOptions, injectIntoHtml, isHtmlContent } from './injector.
 function getMimeTypeFromPath(path: string): string | undefined {
   // Remove query string and hash for extension detection
   const pathWithoutQuery = path.split('?')[0]?.split('#')[0] || '';
-  
+
   if (pathWithoutQuery.endsWith('.js') || pathWithoutQuery.endsWith('.mjs')) {
     return 'application/javascript';
   }
@@ -35,14 +35,14 @@ function getMimeTypeFromPath(path: string): string | undefined {
  */
 function determineContentType(
   headers: Record<string, string | string[] | undefined>,
-  url: string | undefined,
+  url: string | undefined
 ): string | undefined {
   const contentType = headers['content-type'];
   // If content-type exists and is non-empty, use it
   if (contentType && typeof contentType === 'string' && contentType.trim() !== '') {
     return contentType;
   }
-  
+
   // Only infer for files that browsers can directly execute (JS, JSON, CSS)
   // Never infer for TS/TSX as Vite transforms them and must set content-type
   const isTypeScript = url?.match(/\.(ts|tsx)(\?|$|#)/);
@@ -50,7 +50,7 @@ function determineContentType(
     // For TypeScript files, trust Vite - don't infer
     return undefined;
   }
-  
+
   // For other files, infer from extension if content-type is completely missing
   return getMimeTypeFromPath(url || '');
 }
@@ -61,7 +61,7 @@ function determineContentType(
 function copyHeaders(
   sourceHeaders: Record<string, string | string[] | undefined>,
   target: Response,
-  excludeContentType: boolean = false,
+  excludeContentType: boolean = false
 ): void {
   for (const [key, value] of Object.entries(sourceHeaders)) {
     const lowerKey = key.toLowerCase();
@@ -84,7 +84,7 @@ function handleHtmlContent(
   proxyRes: IncomingMessage,
   expressRes: Response,
   injectorOptions: InjectorOptions,
-  contentType: string | undefined,
+  contentType: string | undefined
 ): void {
   let body = '';
 
@@ -105,10 +105,7 @@ function handleHtmlContent(
 /**
  * Handle non-HTML content by piping response.
  */
-function handleNonHtmlContent(
-  proxyRes: IncomingMessage,
-  expressRes: Response,
-): void {
+function handleNonHtmlContent(proxyRes: IncomingMessage, expressRes: Response): void {
   proxyRes.pipe(expressRes);
 }
 

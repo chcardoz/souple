@@ -428,12 +428,12 @@ export function lowercase() {
   });
 
   describe('Edge Cases - Non-component functions', () => {
-    it('should not index functions that don\'t return JSX', () => {
+    it("should not index functions that don't return JSX", () => {
       const results = astIndex.findByComponent('NotAComponent');
       expect(results).toEqual([]);
     });
 
-    it('should not index arrow functions that don\'t return JSX', () => {
+    it("should not index arrow functions that don't return JSX", () => {
       const results = astIndex.findByComponent('AlsoNotAComponent');
       expect(results).toEqual([]);
     });
@@ -518,7 +518,7 @@ export function lowercase() {
       // Intersection: 3 (p-4, border, rounded)
       // Union: 4 (p-4, border, rounded, shadow)
       // Score should be 3/4 = 0.75
-      const cardResult = results.find(r => r.relativePath.includes('Card.tsx'));
+      const cardResult = results.find((r) => r.relativePath.includes('Card.tsx'));
       expect(cardResult).toBeDefined();
       expect(cardResult?.scoreBreakdown.classIntersection).toBeCloseTo(0.75, 2);
     });
@@ -534,13 +534,16 @@ export function lowercase() {
     it('should update index when file changes', () => {
       const newFile = join(testDir, 'src', 'components', 'Updated.tsx');
 
-      writeFileSync(newFile, `
+      writeFileSync(
+        newFile,
+        `
 import React from 'react';
 
 export function UpdatedComponent() {
   return <div data-testid="before-update">Before</div>;
 }
-`);
+`
+      );
 
       astIndex.updateFile(newFile);
 
@@ -548,13 +551,16 @@ export function UpdatedComponent() {
       expect(results.length).toBeGreaterThan(0);
 
       // Now update the file
-      writeFileSync(newFile, `
+      writeFileSync(
+        newFile,
+        `
 import React from 'react';
 
 export function UpdatedComponent() {
   return <div data-testid="after-update">After</div>;
 }
-`);
+`
+      );
 
       astIndex.updateFile(newFile);
 
@@ -572,13 +578,16 @@ export function UpdatedComponent() {
     it('should remove file from index', () => {
       const tempFile = join(testDir, 'src', 'components', 'Temporary.tsx');
 
-      writeFileSync(tempFile, `
+      writeFileSync(
+        tempFile,
+        `
 import React from 'react';
 
 export function TemporaryComponent() {
   return <div data-testid="temp-component">Temp</div>;
 }
-`);
+`
+      );
 
       astIndex.updateFile(tempFile);
 

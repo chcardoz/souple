@@ -324,7 +324,7 @@ describe('PromptBuilder', () => {
       });
       const prompt = builder.build(context);
 
-      const componentConstraint = prompt.constraints.find(c => c.includes('Keep changes within'));
+      const componentConstraint = prompt.constraints.find((c) => c.includes('Keep changes within'));
       expect(componentConstraint).toBeUndefined();
     });
   });

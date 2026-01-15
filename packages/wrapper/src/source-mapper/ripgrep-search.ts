@@ -210,9 +210,7 @@ export class RipgrepSearch {
   }
 
   private buildAbsolutePath(relativePath: string): string {
-    return relativePath.startsWith('/')
-      ? relativePath
-      : `${this.projectRoot}/${relativePath}`;
+    return relativePath.startsWith('/') ? relativePath : `${this.projectRoot}/${relativePath}`;
   }
 
   private deduplicateResults(

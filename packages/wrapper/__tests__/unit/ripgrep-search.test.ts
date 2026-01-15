@@ -99,7 +99,7 @@ test('renders button', () => {
       const results = await ripgrep.search('Button');
 
       expect(results.length).toBeGreaterThan(0);
-      const buttonFile = results.find(r => r.relativePath.includes('Button.tsx'));
+      const buttonFile = results.find((r) => r.relativePath.includes('Button.tsx'));
       expect(buttonFile).toBeDefined();
     });
 
@@ -146,10 +146,7 @@ export const message = "It's a test";
 
     it('should handle queries with backticks', async () => {
       const fileWithBacktick = join(testDir, 'src', 'components', 'Template.tsx');
-      writeFileSync(
-        fileWithBacktick,
-        `const template = \`Hello \${name}\`;`
-      );
+      writeFileSync(fileWithBacktick, `const template = \`Hello \${name}\`;`);
 
       const results = await ripgrep.search('template');
 
@@ -174,8 +171,8 @@ export const message = "It's a test";
       const results = await ripgrep.search('blue');
 
       // Should find in .tsx files, not .css files
-      const tsResults = results.filter(r => r.relativePath.match(/\.(ts|tsx|js|jsx)$/));
-      const cssResults = results.filter(r => r.relativePath.endsWith('.css'));
+      const tsResults = results.filter((r) => r.relativePath.match(/\.(ts|tsx|js|jsx)$/));
+      const cssResults = results.filter((r) => r.relativePath.endsWith('.css'));
 
       expect(tsResults.length).toBeGreaterThan(0);
       expect(cssResults.length).toBe(0);
@@ -184,7 +181,9 @@ export const message = "It's a test";
     it('should exclude test files', async () => {
       const results = await ripgrep.search('Button');
 
-      const testFiles = results.filter(r => r.relativePath.includes('.test.') || r.relativePath.includes('.spec.'));
+      const testFiles = results.filter(
+        (r) => r.relativePath.includes('.test.') || r.relativePath.includes('.spec.')
+      );
 
       expect(testFiles.length).toBe(0);
     });
@@ -196,7 +195,7 @@ export const message = "It's a test";
 
       const results = await ripgrep.search('Button');
 
-      const nodeModuleResults = results.filter(r => r.relativePath.includes('node_modules'));
+      const nodeModuleResults = results.filter((r) => r.relativePath.includes('node_modules'));
 
       expect(nodeModuleResults.length).toBe(0);
     });
@@ -208,7 +207,7 @@ export const message = "It's a test";
 
       const results = await ripgrep.search('Button');
 
-      const distResults = results.filter(r => r.relativePath.includes('dist'));
+      const distResults = results.filter((r) => r.relativePath.includes('dist'));
 
       expect(distResults.length).toBe(0);
     });
@@ -267,8 +266,8 @@ export const message = "It's a test";
 
       expect(results.length).toBeGreaterThan(0);
 
-      const hasButton = results.some(r => r.snippet.includes('Button'));
-      const hasCard = results.some(r => r.snippet.includes('Card'));
+      const hasButton = results.some((r) => r.snippet.includes('Button'));
+      const hasCard = results.some((r) => r.snippet.includes('Card'));
 
       expect(hasButton).toBe(true);
       expect(hasCard).toBe(true);
@@ -278,7 +277,7 @@ export const message = "It's a test";
       const results = await ripgrep.searchMultiple(['import', 'React', 'import React']);
 
       // Each unique file:line should appear only once
-      const fileLines = results.map(r => `${r.file}:${r.line}`);
+      const fileLines = results.map((r) => `${r.file}:${r.line}`);
       const uniqueFileLines = new Set(fileLines);
 
       expect(fileLines.length).toBe(uniqueFileLines.size);
@@ -288,7 +287,7 @@ export const message = "It's a test";
       const results = await ripgrep.searchMultiple(['Button', 'export']);
 
       // Each file:line should appear only once
-      const fileLines = results.map(r => `${r.file}:${r.line}`);
+      const fileLines = results.map((r) => `${r.file}:${r.line}`);
       const uniqueFileLines = new Set(fileLines);
 
       expect(fileLines.length).toBe(uniqueFileLines.size);
@@ -305,7 +304,7 @@ export const message = "It's a test";
     it('should deduplicate by file:line', async () => {
       const results = await ripgrep.search('Button');
 
-      const fileLines = results.map(r => `${r.file}:${r.line}`);
+      const fileLines = results.map((r) => `${r.file}:${r.line}`);
       const uniqueFileLines = new Set(fileLines);
 
       expect(fileLines.length).toBe(uniqueFileLines.size);

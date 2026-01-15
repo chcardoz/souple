@@ -397,9 +397,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ snippet: '<button>Submit 提交</button>' }),
-      ];
+      const candidates = [createMockCandidate({ snippet: '<button>Submit 提交</button>' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -417,9 +415,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ snippet: '<button>Click me! 🚀</button>' }),
-      ];
+      const candidates = [createMockCandidate({ snippet: '<button>Click me! 🚀</button>' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -437,9 +433,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ snippet: '<button>OK</button>' }),
-      ];
+      const candidates = [createMockCandidate({ snippet: '<button>OK</button>' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -458,9 +452,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ snippet: '<button>Submit another form</button>' }),
-      ];
+      const candidates = [createMockCandidate({ snippet: '<button>Submit another form</button>' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -475,9 +467,7 @@ describe('CandidateScorer', () => {
         component: undefined,
       });
 
-      const candidates = [
-        createMockCandidate({ matchedName: 'Button' }),
-      ];
+      const candidates = [createMockCandidate({ matchedName: 'Button' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -487,9 +477,7 @@ describe('CandidateScorer', () => {
     it('should handle candidate with no matchedName', () => {
       const context = createMockContext();
 
-      const candidates = [
-        createMockCandidate({ matchedName: undefined }),
-      ];
+      const candidates = [createMockCandidate({ matchedName: undefined })];
 
       const scored = scorer.score(candidates, context);
 
@@ -499,9 +487,7 @@ describe('CandidateScorer', () => {
     it('should handle empty snippet', () => {
       const context = createMockContext();
 
-      const candidates = [
-        createMockCandidate({ snippet: '' }),
-      ];
+      const candidates = [createMockCandidate({ snippet: '' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -527,7 +513,7 @@ describe('CandidateScorer', () => {
   });
 
   describe('Edge Cases - Weight validation', () => {
-    it('should handle custom weights that don\'t sum to 1', () => {
+    it("should handle custom weights that don't sum to 1", () => {
       const customScorer = new CandidateScorer({
         selectorMatch: 0.2,
         classIntersection: 0.2,
@@ -541,11 +527,13 @@ describe('CandidateScorer', () => {
         styles: { tailwindClasses: [] },
         element: { ...createMockContext().element, textContent: '' },
       });
-      const candidates = [createMockCandidate({ 
-        matchedName: 'submit-button',
-        snippet: '<button data-testid="submit-button">Test</button>',
-        relativePath: 'src/utils/helper.ts', // No /components/ to minimize pathHeuristic
-      })];
+      const candidates = [
+        createMockCandidate({
+          matchedName: 'submit-button',
+          snippet: '<button data-testid="submit-button">Test</button>',
+          relativePath: 'src/utils/helper.ts', // No /components/ to minimize pathHeuristic
+        }),
+      ];
 
       const scored = customScorer.score(candidates, context);
 
@@ -591,7 +579,7 @@ describe('CandidateScorer', () => {
       const scored2 = scorer.score([...candidates], context);
 
       // Same input should produce same output order
-      expect(scored1.map(c => c.file)).toEqual(scored2.map(c => c.file));
+      expect(scored1.map((c) => c.file)).toEqual(scored2.map((c) => c.file));
     });
   });
 
@@ -613,10 +601,12 @@ describe('CandidateScorer', () => {
 
       const scored = scorer.score(candidates, context);
 
-      const formScore = scored.find(c => c.matchedName === 'Form')?.scoreBreakdown.componentMatch;
-      const loginScore = scored.find(c => c.matchedName === 'LoginPage')?.scoreBreakdown.componentMatch;
-      const appScore = scored.find(c => c.matchedName === 'App')?.scoreBreakdown.componentMatch;
-      const unrelatedScore = scored.find(c => c.matchedName === 'UnrelatedComponent')?.scoreBreakdown.componentMatch;
+      const formScore = scored.find((c) => c.matchedName === 'Form')?.scoreBreakdown.componentMatch;
+      const loginScore = scored.find((c) => c.matchedName === 'LoginPage')?.scoreBreakdown
+        .componentMatch;
+      const appScore = scored.find((c) => c.matchedName === 'App')?.scoreBreakdown.componentMatch;
+      const unrelatedScore = scored.find((c) => c.matchedName === 'UnrelatedComponent')
+        ?.scoreBreakdown.componentMatch;
 
       // Owner chain matches should score 0.7
       expect(formScore).toBe(0.7);
@@ -633,9 +623,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ matchedName: 'Component10' }),
-      ];
+      const candidates = [createMockCandidate({ matchedName: 'Component10' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -689,9 +677,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ matchedName: 'Click Me' }),
-      ];
+      const candidates = [createMockCandidate({ matchedName: 'Click Me' })];
 
       const scored = scorer.score(candidates, context);
 
@@ -709,9 +695,7 @@ describe('CandidateScorer', () => {
         },
       });
 
-      const candidates = [
-        createMockCandidate({ matchedName: 'Button' }),
-      ];
+      const candidates = [createMockCandidate({ matchedName: 'Button' })];
 
       const scored = scorer.score(candidates, context);
 

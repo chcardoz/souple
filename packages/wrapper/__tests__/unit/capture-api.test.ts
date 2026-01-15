@@ -5,10 +5,11 @@
 
 import type { CaptureContext, SourceCandidate } from '@souple/shared';
 import express, { type Express } from 'express';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import supertest from 'supertest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const request = supertest;
+
 import type { AgentAdapter, AgentExecuteResult } from '../../src/agents/adapter.js';
 import { createCaptureRouter } from '../../src/server/capture-api.js';
 import type { SourceMapper } from '../../src/source-mapper/index.js';
@@ -164,9 +165,7 @@ describe('CaptureAPI', () => {
     });
 
     it('should handle agent execution errors', async () => {
-      vi.mocked(mockAgentAdapter.execute).mockRejectedValue(
-        new Error('Agent execution failed')
-      );
+      vi.mocked(mockAgentAdapter.execute).mockRejectedValue(new Error('Agent execution failed'));
 
       const response = await request(app).post('/api/capture').send(mockContext);
 
@@ -175,9 +174,7 @@ describe('CaptureAPI', () => {
     });
 
     it('should handle malformed request body', async () => {
-      const response = await request(app)
-        .post('/api/capture')
-        .send({ invalid: 'data' });
+      const response = await request(app).post('/api/capture').send({ invalid: 'data' });
 
       expect(response.status).toBe(500);
     });
@@ -437,12 +434,12 @@ describe('CaptureAPI', () => {
     it('should report accurate timing metrics', async () => {
       // Mock with known delays
       vi.mocked(mockSourceMapper.findCandidates).mockImplementation(async () => {
-        await new Promise(resolve => setTimeout(resolve, 100));
+        await new Promise((resolve) => setTimeout(resolve, 100));
         return [mockCandidate];
       });
 
       vi.mocked(mockAgentAdapter.execute).mockImplementation(async () => {
-        await new Promise(resolve => setTimeout(resolve, 200));
+        await new Promise((resolve) => setTimeout(resolve, 200));
         return {
           success: true,
           filesModified: [],

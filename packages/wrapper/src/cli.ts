@@ -2,6 +2,7 @@
  * Souple Wrapper CLI.
  */
 
+import type { ChildProcess } from 'node:child_process';
 import { Command } from 'commander';
 import express from 'express';
 import type { AgentAdapter } from './agents/adapter.js';
@@ -16,12 +17,7 @@ import { printBanner, printServerInfo } from './ui/banner.js';
 import { logger } from './ui/logger.js';
 import { Spinner } from './ui/spinner.js';
 import { findProjectRoot } from './utils/fs.js';
-import {
-  checkServerExists,
-  detectServerUrl,
-  startWebServer,
-} from './utils/server.js';
-import type { ChildProcess } from 'node:child_process';
+import { checkServerExists, detectServerUrl, startWebServer } from './utils/server.js';
 
 const VERSION = '0.1.0';
 

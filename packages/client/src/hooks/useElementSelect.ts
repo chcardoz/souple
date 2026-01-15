@@ -19,8 +19,7 @@ export interface UseElementSelectOptions {
  * Hook for interactive element selection.
  */
 export function useElementSelect(options: UseElementSelectOptions = {}) {
-  const { onSelect, excludeSelector = '.souple-overlay, .souple-inspector' } =
-    options;
+  const { onSelect, excludeSelector = '.souple-overlay, .souple-inspector' } = options;
 
   const [state, setState] = useState<ElementSelectState>({
     hoveredElement: null,

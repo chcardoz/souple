@@ -159,7 +159,7 @@ export function LoginPage() {
       const candidates = await sourceMapper.findCandidates(context);
 
       expect(candidates.length).toBeGreaterThan(0);
-      const cardCandidate = candidates.find(c => c.relativePath.includes('Card.tsx'));
+      const cardCandidate = candidates.find((c) => c.relativePath.includes('Card.tsx'));
       expect(cardCandidate).toBeDefined();
     });
 
@@ -196,7 +196,7 @@ export function LoginPage() {
       const candidates = await sourceMapper.findCandidates(context);
 
       expect(candidates.length).toBeGreaterThan(0);
-      const fiberCandidate = candidates.find(c => c.source === 'fiber');
+      const fiberCandidate = candidates.find((c) => c.source === 'fiber');
       expect(fiberCandidate).toBeDefined();
       expect(fiberCandidate?.score).toBe(1.0);
     });
@@ -216,7 +216,7 @@ export function LoginPage() {
 
       const candidates = await sourceMapper.findCandidates(context);
 
-      const uniqueFiles = new Set(candidates.map(c => `${c.file}:${c.line}`));
+      const uniqueFiles = new Set(candidates.map((c) => `${c.file}:${c.line}`));
       expect(uniqueFiles.size).toBe(candidates.length);
     });
 
@@ -239,7 +239,7 @@ export function LoginPage() {
 
       const candidates = await sourceMapper.findCandidates(context);
 
-      const buttonCandidate = candidates.find(c => c.relativePath.includes('Button.tsx'));
+      const buttonCandidate = candidates.find((c) => c.relativePath.includes('Button.tsx'));
       expect(buttonCandidate).toBeDefined();
       // Should have the highest score from any source
       expect(buttonCandidate?.score).toBeGreaterThan(0.9);
@@ -307,7 +307,7 @@ export function NewButton() {
       );
 
       // Wait for file watcher to process
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       const context = createMockContext({
         selector: {
@@ -321,7 +321,7 @@ export function NewButton() {
 
       const candidates = await sourceMapper.findCandidates(context);
 
-      const newButtonCandidate = candidates.find(c => c.relativePath.includes('NewButton.tsx'));
+      const newButtonCandidate = candidates.find((c) => c.relativePath.includes('NewButton.tsx'));
       expect(newButtonCandidate).toBeDefined();
     });
   });
@@ -335,7 +335,7 @@ export function NewButton() {
       const candidates = await mapperNoAst.findCandidates(context);
 
       // Without AST, should only get ripgrep results
-      const astCandidates = candidates.filter(c => c.source === 'ast');
+      const astCandidates = candidates.filter((c) => c.source === 'ast');
       expect(astCandidates.length).toBe(0);
 
       await mapperNoAst.shutdown();
@@ -349,7 +349,7 @@ export function NewButton() {
       const candidates = await mapperNoRipgrep.findCandidates(context);
 
       // Without ripgrep, should only get AST results
-      const ripgrepCandidates = candidates.filter(c => c.source === 'ripgrep');
+      const ripgrepCandidates = candidates.filter((c) => c.source === 'ripgrep');
       expect(ripgrepCandidates.length).toBe(0);
 
       await mapperNoRipgrep.shutdown();
@@ -391,7 +391,7 @@ export function NewButton() {
 
       const candidates = await sourceMapper.findCandidates(context);
 
-      const astCandidates = candidates.filter(c => c.source === 'ast');
+      const astCandidates = candidates.filter((c) => c.source === 'ast');
       expect(astCandidates.length).toBeGreaterThan(0);
     });
 
@@ -408,7 +408,7 @@ export function NewButton() {
 
       const candidates = await sourceMapper.findCandidates(context);
 
-      const astCandidates = candidates.filter(c => c.source === 'ast');
+      const astCandidates = candidates.filter((c) => c.source === 'ast');
       expect(astCandidates.length).toBeGreaterThan(0);
     });
 
@@ -425,7 +425,7 @@ export function AriaButton() {
 `
       );
 
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       const context = createMockContext({
         selector: {
@@ -439,7 +439,7 @@ export function AriaButton() {
 
       const candidates = await sourceMapper.findCandidates(context);
 
-      const ariaCandidates = candidates.filter(c => c.relativePath.includes('AriaButton.tsx'));
+      const ariaCandidates = candidates.filter((c) => c.relativePath.includes('AriaButton.tsx'));
       expect(ariaCandidates.length).toBeGreaterThan(0);
     });
 

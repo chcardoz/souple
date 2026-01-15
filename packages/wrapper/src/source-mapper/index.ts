@@ -225,8 +225,7 @@ export class SourceMapper {
     const fallbackKey = selector.fallbacks
       .map((fallback) => `${fallback.strategy}:${fallback.value}`)
       .join('|');
-    const componentKey =
-      context.component?.sourceFile ?? context.component?.name ?? 'none';
+    const componentKey = context.component?.sourceFile ?? context.component?.name ?? 'none';
     const capturedAt = context.capturedAt ?? '';
 
     return `${selector.primary.strategy}:${selector.primary.value}|${fallbackKey}|${componentKey}|${capturedAt}`;

@@ -4,9 +4,9 @@
 
 import type { ChildProcess } from 'node:child_process';
 import { join } from 'node:path';
+import type { WebServerConfig } from '../config/schema.js';
 import { pathExists } from './fs.js';
 import { spawnProcess } from './process.js';
-import type { WebServerConfig } from '../config/schema.js';
 
 const POLL_INTERVAL = 250;
 const DEFAULT_TIMEOUT = 120000;
@@ -28,10 +28,7 @@ export async function checkServerExists(url: string): Promise<boolean> {
 
     // Accept 2xx, 3xx, 400, 401, 402, 403 (same as Playwright)
     const status = response.status;
-    return (
-      (status >= 200 && status < 400) ||
-      (status >= 400 && status <= 403)
-    );
+    return (status >= 200 && status < 400) || (status >= 400 && status <= 403);
   } catch {
     return false;
   }
@@ -57,10 +54,7 @@ export async function waitForServer(url: string, timeout: number = DEFAULT_TIMEO
 
       // Accept 2xx, 3xx, 400, 401, 402, 403 (same as Playwright)
       const status = response.status;
-      if (
-        (status >= 200 && status < 400) ||
-        (status >= 400 && status <= 403)
-      ) {
+      if ((status >= 200 && status < 400) || (status >= 400 && status <= 403)) {
         return;
       }
     } catch {
@@ -76,7 +70,10 @@ export async function waitForServer(url: string, timeout: number = DEFAULT_TIMEO
 /**
  * Auto-detect server URL from command and project config files.
  */
-export async function detectServerUrl(command: string, projectRoot: string): Promise<string | null> {
+export async function detectServerUrl(
+  command: string,
+  projectRoot: string
+): Promise<string | null> {
   // Extract base command (before first space)
   const baseCommand = command.split(/\s+/)[0];
 

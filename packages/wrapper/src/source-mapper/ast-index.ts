@@ -116,7 +116,13 @@ export class ASTIndex {
 
       if (this.hasJsxReturn(fn)) {
         entry.components.push(
-          this.createComponentEntry(sourceFile, fn, name, this.extractProps(fn), this.extractJsxElementNames(fn))
+          this.createComponentEntry(
+            sourceFile,
+            fn,
+            name,
+            this.extractProps(fn),
+            this.extractJsxElementNames(fn)
+          )
         );
       }
     }
@@ -146,18 +152,27 @@ export class ASTIndex {
         const forwardRefFn = this.getForwardRefFunction(initializer);
         if (forwardRefFn && this.hasJsxReturn(forwardRefFn)) {
           entry.components.push(
-            this.createComponentEntry(sourceFile, varDecl, name, [], this.extractJsxElementNames(forwardRefFn))
+            this.createComponentEntry(
+              sourceFile,
+              varDecl,
+              name,
+              [],
+              this.extractJsxElementNames(forwardRefFn)
+            )
           );
         }
         continue;
       }
 
-      if (
-        this.isFunctionInitializer(initializer) &&
-        this.hasJsxReturn(initializer)
-      ) {
+      if (this.isFunctionInitializer(initializer) && this.hasJsxReturn(initializer)) {
         entry.components.push(
-          this.createComponentEntry(sourceFile, varDecl, name, [], this.extractJsxElementNames(initializer))
+          this.createComponentEntry(
+            sourceFile,
+            varDecl,
+            name,
+            [],
+            this.extractJsxElementNames(initializer)
+          )
         );
       }
     }
@@ -237,7 +252,7 @@ export class ASTIndex {
   private indexNestedComponents(sourceFile: SourceFile, entry: ASTIndexEntry): void {
     // Get all function declarations, including nested ones
     const allFunctions = sourceFile.getDescendantsOfKind(SyntaxKind.FunctionDeclaration);
-    
+
     for (const fn of allFunctions) {
       const fnNode = fn as {
         getName: () => string | undefined;
@@ -249,7 +264,13 @@ export class ASTIndex {
       // Check if it returns JSX
       if (this.hasJsxReturn(fn)) {
         entry.components.push(
-          this.createComponentEntry(sourceFile, fn, name, this.extractProps(fn), this.extractJsxElementNames(fn))
+          this.createComponentEntry(
+            sourceFile,
+            fn,
+            name,
+            this.extractProps(fn),
+            this.extractJsxElementNames(fn)
+          )
         );
       }
     }

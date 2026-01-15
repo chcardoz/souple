@@ -155,7 +155,7 @@ export class CandidateScorer {
     }
 
     // Check owner chain matches
-    const ownerChainLower = context.component.ownerChain.map(o => o.toLowerCase());
+    const ownerChainLower = context.component.ownerChain.map((o) => o.toLowerCase());
     if (candidate.matchedName && ownerChainLower.includes(candidate.matchedName.toLowerCase())) {
       return 0.7;
     }
@@ -167,7 +167,10 @@ export class CandidateScorer {
     }
 
     const fileName = candidate.relativePath.split('/').pop()?.toLowerCase() ?? '';
-    if (fileName.includes(componentName) && !ownerChainLower.some(owner => fileName.includes(owner))) {
+    if (
+      fileName.includes(componentName) &&
+      !ownerChainLower.some((owner) => fileName.includes(owner))
+    ) {
       return 0.9;
     }
 

@@ -4,7 +4,6 @@
 
 import type { SelectorStrategy } from './selector.js';
 
-
 export interface SourceMappingConfig {
   /** Enable AST indexing (recommended) */
   astIndex: boolean;

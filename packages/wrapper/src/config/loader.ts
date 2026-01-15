@@ -42,10 +42,7 @@ export function getDefaultConfig(): SoupleConfig {
 /**
  * Merge configurations.
  */
-export function mergeConfig(
-  base: SoupleConfig,
-  override: Partial<SoupleConfig>
-): SoupleConfig {
+export function mergeConfig(base: SoupleConfig, override: Partial<SoupleConfig>): SoupleConfig {
   return {
     sourceMapping: { ...base.sourceMapping, ...override.sourceMapping },
     selectors: { ...base.selectors, ...override.selectors },

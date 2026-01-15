@@ -278,7 +278,11 @@ describe('FeatureCache', () => {
         createMockCandidate('/project/Form.tsx', 30),
       ];
 
-      cache.set('key1', candidates, new Set(['/project/Button.tsx', '/project/Card.tsx', '/project/Form.tsx']));
+      cache.set(
+        'key1',
+        candidates,
+        new Set(['/project/Button.tsx', '/project/Card.tsx', '/project/Form.tsx'])
+      );
 
       // Invalidating any of the three files should remove the entry
       cache.invalidateFile('/project/Card.tsx');
@@ -332,9 +336,7 @@ describe('FeatureCache', () => {
 
     it('should handle very large file sets', () => {
       const candidates = [createMockCandidate('/project/Button.tsx', 10)];
-      const largeFileSet = new Set(
-        Array.from({ length: 1000 }, (_, i) => `/project/File${i}.tsx`)
-      );
+      const largeFileSet = new Set(Array.from({ length: 1000 }, (_, i) => `/project/File${i}.tsx`));
 
       cache.set('key1', candidates, largeFileSet);
 
@@ -351,7 +353,7 @@ describe('FeatureCache', () => {
       const manyCandidates = Array.from({ length: 100 }, (_, i) =>
         createMockCandidate(`/project/File${i}.tsx`, i)
       );
-      const files = new Set(manyCandidates.map(c => c.file));
+      const files = new Set(manyCandidates.map((c) => c.file));
 
       cache.set('key1', manyCandidates, files);
 

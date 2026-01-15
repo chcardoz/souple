@@ -49,13 +49,13 @@ export class FeatureCache {
   get(key: string): SourceCandidate[] | null {
     const entry = this.cache.get(key);
     if (!entry) return null;
-    
+
     // Check manual expiration (for fake timer compatibility)
     if (this.isExpired(entry)) {
       this.cache.delete(key);
       return null;
     }
-    
+
     return entry.candidates;
   }
 
@@ -81,13 +81,13 @@ export class FeatureCache {
   has(key: string): boolean {
     const entry = this.cache.get(key);
     if (!entry) return false;
-    
+
     // Check manual expiration (for fake timer compatibility)
     if (this.isExpired(entry)) {
       this.cache.delete(key);
       return false;
     }
-    
+
     return true;
   }
 
